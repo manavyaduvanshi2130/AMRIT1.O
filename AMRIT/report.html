@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report a Problem - AMRIT</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/report.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/logo.png" alt="AMRIT Logo" class="logo" />
+            <h1>AMRIT</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="report.html" class="active">Report a Problem</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html" id="loginLogoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-btn">Toggle Theme</button>
+    </header>
+    <main>
+        <section class="card report-form-section">
+            <h2>Report a Problem</h2>
+            <form id="reportForm" novalidate style="display: block;">
+                <label for="name" class="form-label">Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required class="form-input" />
+
+                <label for="mobile" class="form-label">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required class="form-input" />
+
+                <label for="area" class="form-label">Area <span class="required">*</span></label>
+                <input type="text" id="area" name="area" required class="form-input" placeholder="e.g., North-East Delhi" />
+
+                <label for="problemType" class="form-label">Problem Type <span class="required">*</span></label>
+                <input type="text" id="problemType" name="problemType" required class="form-input" placeholder="e.g., Water Contamination" />
+
+                <label for="affectedPeople" class="form-label">Number of Affected People <span class="required">*</span></label>
+                <input type="number" id="affectedPeople" name="affectedPeople" required class="form-input" min="1" placeholder="e.g., 2" />
+
+                <label for="description" class="form-label">Description (Optional)</label>
+                <textarea id="description" name="description" rows="4" class="form-textarea"></textarea>
+
+                <div class="button-container">
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                </div>
+            </form>
+            <div id="confirmationMessage" class="confirmation-message" style="display:none;">
+                Thank you for your report! Your information will help us save lives.
+            </div>
+        </section>
+
+        <section class="card report-history-section">
+            <h2>Your Report History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Area</th>
+                    </tr>
+                </thead>
+                <tbody id="reportHistoryBody">
+                    <!-- Dynamic data will be inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="modalClose" class="modal-close">&times;</span>
+            <h3>Report Submitted Successfully!</h3>
+            <p>Your report ID is <strong id="newReportId">RPT005</strong>.</p>
+            <button id="viewHistoryBtn">View Report History</button>
+        </div>
+    </div>
+
+    <script src="js/reportForm.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

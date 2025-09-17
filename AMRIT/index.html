@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - AMRIT</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="login-container">
+        <img src="images/logo.png" alt="AMRIT Logo" class="logo" />
+        <h2>Welcome to AMRIT</h2>
+    <form id="loginForm">
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required />
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+        <div class="input-group">
+            <label for="userType">Login as</label>
+            <select id="userType" name="userType" required>
+                <option value="" disabled selected>Select user type</option>
+                <option value="user">User Panel</option>
+                <option value="admin">Admin Panel</option>
+            </select>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = loginForm.username.value.trim();
+            const password = loginForm.password.value;
+            const userType = loginForm.userType.value;
+
+            if (userType === 'admin') {
+                if (username === 'ADMIN' && password === '2130') {
+                    localStorage.setItem('amritAdminLoggedIn', 'true');
+                    window.location.href = 'adminDashboard.html';
+                } else {
+                    alert('Invalid admin username or password.');
+                }
+            } else if (userType === 'user') {
+                if (username === 'PEGASUS' && password === '2130') {
+                    localStorage.setItem('amritLoggedIn', 'true');
+                    window.location.href = 'home.html';
+                } else {
+                    alert('Invalid username or password.');
+                }
+            } else {
+                alert('Please select a user type.');
+            }
+        });
+    </script>
+</body>
+</html>

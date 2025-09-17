@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AMRIT: Smart Health Surveillance & Early Warning System</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/logo.png" alt="AMRIT Logo" class="logo" />
+            <h1>AMRIT</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="report.html">Report a Problem</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-btn">Toggle Theme</button>
+    </header>
+
+    <section class="hero-section">
+        <div class="background-slider">
+            <div class="slide active" style="background-image: url('images/bg1.png');"></div>
+            <div class="slide" style="background-image: url('images/bg2.png');"></div>
+            <div class="slide" style="background-image: url('images/bg3.png');"></div>
+        </div>
+        <div class="hero-content">
+            <h1>AMRIT: Smart Health Surveillance & Early Warning System</h1>
+            <p>Empowering communities with real-time water quality monitoring and outbreak prevention.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section problem-statement">
+            <h2>Problem Statement</h2>
+            <p>Water-borne diseases are a critical health threat in the North Eastern Region (NER) of India. Poor sanitation, remoteness, and delayed responses exacerbate the impact of outbreaks, leading to significant morbidity and mortality.</p>
+            <h3>The Challenge</h3>
+            <p>Ensuring timely detection and intervention in remote areas is difficult due to lack of infrastructure and real-time data.</p>
+        </section>
+
+        <section class="content-section solution-section">
+            <h2>Our Solution</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3>Report Area-wise</h3>
+                    <p>Public can easily report water and health issues with key data points like name, mobile number, area, and issue description.</p>
+                </div>
+                <div class="card">
+                    <h3>Dashboard</h3>
+                    <p>Health officials can visualize hotspots and track interventions for timely response.</p>
+                </div>
+                <div class="card">
+                    <h3>Solutions Page</h3>
+                    <p>Provides prevention and response strategies for water-borne diseases.</p>
+                </div>
+                <div class="card">
+                    <h3>About Us</h3>
+                    <p>Learn about the vision behind AMRIT.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section public-role">
+            <h2>What the Public Can Do</h2>
+            <p>Communities can participate in reporting issues, following hygiene practices, and supporting vaccination drives.</p>
+        </section>
+
+        <section class="content-section government-role">
+            <h2>What the Government Should Do</h2>
+            <p>Government agencies should enhance infrastructure, provide resources for monitoring, and ensure timely interventions.</p>
+        </section>
+
+        <section class="content-section about-project">
+            <h2>About the AMRIT Project</h2>
+            <p>AMRIT integrates AI, IoT, and mobile applications to create a smart health surveillance and early warning system for water-borne diseases.</p>
+        </section>
+    </main>
+
+    <section class="content-section guidelines-section" style="background-color: #f0f8ff; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif;">
+        <h2 style="color: #007bff; font-weight: 600;">Guidelines</h2>
+        <div id="guidelinesContent" style="white-space: pre-wrap; font-size: 16px; color: #333; line-height: 1.5;"></div>
+    </section>
+
+    <script>
+        // Display guidelines saved by admin
+        function displayGuidelines() {
+            const guidelines = localStorage.getItem('amritGuidelines') || '';
+            const guidelinesContent = document.getElementById('guidelinesContent');
+            if (guidelinesContent) {
+                guidelinesContent.textContent = guidelines;
+            }
+        }
+        displayGuidelines();
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+    </main>
+</body>
+</html>
